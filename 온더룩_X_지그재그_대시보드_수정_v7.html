@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>온더룩 X 지그재그 대시보드</title>
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--tx:#1d1d1b;--mu:#76756f;--bd:#e3e2dc;--ac:#2d5bd8;--ok:#1f8a4c;--wn:#b4690e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#161615;--card:#212120;--tx:#eeede8;--mu:#9a9992;--bd:#35342f;--ac:#7d9cf5;--ok:#5cc98a;--wn:#e3a24f}}
+:root[data-theme=dark]{--bg:#161615;--card:#212120;--tx:#eeede8;--mu:#9a9992;--bd:#35342f;--ac:#7d9cf5;--ok:#5cc98a;--wn:#e3a24f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 -apple-system,"Pretendard","Noto Sans KR",sans-serif}
+header{padding:14px 16px 0;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+h1{font-size:17px;margin:0 0 10px}nav{display:flex;gap:4px;overflow-x:auto}
+nav button{border:0;background:none;color:var(--mu);padding:8px 12px;font:inherit;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+nav button.on{color:var(--tx);border-color:var(--ac);font-weight:600}
+main{padding:14px 16px 40px;max-width:1100px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.card.c{cursor:pointer}.card.c:hover{border-color:var(--ac)}
+.mu{color:var(--mu);font-size:12px}.chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid var(--bd);margin:2px 3px 0 0}
+.ok{color:var(--ok)}.wn{color:var(--wn)}.ship{color:#d94848}.ship.done{color:#222}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{color:var(--mu);font-weight:500;white-space:nowrap}
+td.n{text-align:right;white-space:nowrap}
+input,textarea,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:5px 7px;width:100%}
+textarea{min-height:56px}a{color:var(--ac)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}.bar input,.bar select{width:auto;min-width:140px}
+.pill{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:4px 12px;cursor:pointer;font:inherit}.pill.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20;overflow:auto}
+#ov .box{background:var(--bg);max-width:640px;margin:20px auto;border-radius:12px;padding:16px;border:1px solid var(--bd)}
+.sec{margin-top:14px}.sec h3{font-size:13px;margin:0 0 6px;color:var(--mu);font-weight:600}
+.row{display:grid;grid-template-columns:90px 1fr 1fr;gap:6px;align-items:center;margin-bottom:6px}
+.x{float:right;border:0;background:none;font-size:20px;color:var(--mu);cursor:pointer}
+iframe{width:100%;height:75vh;border:1px solid var(--bd);border-radius:10px;background:#fff}
+details{border-bottom:1px solid var(--bd);padding:6px 0}summary{cursor:pointer;font-weight:600;font-size:13px}.in{padding:6px 0 2px 12px}.in details:last-child{border-bottom:0}.btn{display:inline-block;padding:6px 12px;border-radius:8px;background:var(--ac);color:#fff;text-decoration:none}
+
+.bar input[type=checkbox]{min-width:0;width:auto;margin:0 6px 0 0;vertical-align:middle}.bar label{display:inline-flex;align-items:center;cursor:pointer}
+.lk{font-size:12px;text-align:center;white-space:nowrap}.lk.off{visibility:hidden;pointer-events:none}
+#gd{outline:none}
+.sc2{margin-bottom:14px}.sch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.sch input{width:auto}
+.it{display:flex;align-items:center;gap:6px;margin-bottom:6px}.it input.u{flex:1;min-width:0}
+.fl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 7px;border:1px solid var(--bd);border-radius:6px;background:var(--card)}
+.fp{padding:4px 10px;font-size:12px;white-space:nowrap}.sc2>.pill{font-size:12px;padding:3px 10px}.it select.ct{width:auto;min-width:0;flex:none;padding:4px 6px}.capit{align-items:flex-start}
+.cap{flex:1;min-width:0;border:1px solid var(--bd);border-radius:6px;padding:5px 8px;background:var(--card)}.cap summary{font-weight:400}
+.capt{white-space:pre-wrap;margin-top:6px;font-size:13px;line-height:1.6}
+.cf{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}
+.cfb{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:16px;max-width:360px;width:100%}.cfb p{margin:0 0 14px;word-break:break-all}.cfa{display:flex;justify-content:flex-end;gap:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:50;font-size:13px;max-width:90%}
+.fbb{font-size:12px;padding:3px 8px;flex:none}.fbp{margin:0 0 10px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+.fbi{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--bd)}.fbi.dn .fbx{text-decoration:line-through;color:var(--mu)}
+.fbc input{width:auto;margin-top:3px}.fbt{flex:1;min-width:0}.fbx{white-space:pre-wrap;word-break:break-word}
+.fbf{margin-top:8px}.fbr{display:flex;gap:6px;margin-bottom:6px}.fbr select{width:auto}.fbr input{flex:1;min-width:0}
+.fbs{padding:3px 0;font-size:13px}.fbs.dn{color:var(--mu);text-decoration:line-through}
+.x2{border:0;background:none;color:var(--mu);cursor:pointer;font-size:14px;padding:4px}
+#gd .card:focus-within{border-color:var(--ac)}
+
+.fbph{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:7px;border-bottom:1px solid var(--bd);margin-bottom:4px}.fbph .mu{flex:1}
+.fileico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;flex:none}.fileico svg{width:16px;height:16px;display:block}.clipico{width:14px;height:14px;vertical-align:-2px;margin-right:4px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.logmore{font-size:12px;padding:3px 9px}.ld{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}.ldbox{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:16px;width:min(900px,100%);max-height:90vh;overflow:auto}.ldhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.ldcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ldpane{min-width:0;border:1px solid var(--bd);border-radius:8px;background:var(--card);padding:10px}.ldpane h3{font-size:13px;color:var(--mu);margin:0 0 8px}.ldtext{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:13px}.ldtext del{background:#ffe2e2;color:#9b2525;text-decoration:line-through}.ldtext mark{background:#fff0a8;color:#6c4b00;padding:0 1px}@media(max-width:650px){.ldcols{grid-template-columns:1fr}.ldbox{padding:12px}}
+</style></head><body>
+<header><h1>온더룩 X 지그재그 대시보드</h1><nav id="nav"></nav></header>
+<main id="m"></main><div id="ov"><div class="box" id="bx"></div></div>
+<div id="ld" class="ld"><div class="ldbox"><div class="ldhead"><b id="ldtitle">변경 내용</b><button class="x" data-ldclose>×</button></div><div class="ldcols"><section class="ldpane"><h3>이전</h3><div id="ldold" class="ldtext"></div></section><section class="ldpane"><h3>변경</h3><div id="ldnew" class="ldtext"></div></section></div></div></div>
+<script>
+const DV={F:'브랜드패션',B:'뷰티',G:'해외병행'},IG='https://www.instagram.com/',ZZ='https://s.zigzag.kr/abr/',PZ='https://zigzag.kr/catalog/products/';
+const D={
+'레슬패션':['',[['스파오','F','[소프트얀] 헨리넥 니트_SPKWG49C01',49900,42415,40294,0,'hvyiW4ILKy','171474296'],['무센트','F','플레아 스트라이프 후드 집업 남녀공용',122800,85900,0,0,'y9T4nj3xGI','167520944'],['코이리스','F','베일드 골지 언발란스 투웨이 후드 집업 남녀공용',178000,139000,0,0,'ROc8awy4m6','168505367']]],
+'써기':['p/DgPc0AuNgJC/',[['팀버랜드','F','6인치 프리미엄 워커 부츠 택일 (TB110061713)',308000,138840,0,0,'Nqcx2DUa15','172886117'],['프로티원','B','[직잭 단독] 단백질 쉐이크 파우치형 7팩 7종 택1 + 단백질 바 1BOX 2종 택1',78900,43900,41705,0,'cQMh72en2D','173194287'],['낫포유','B','[발색/립밤] 키스 밤',14900,10800,10260,0,'VFEpkNIQYu','115262420'],['세티스파이','G','SATISFY 모스테크 티셔츠 러닝 반팔티 오프 화이트 WA 11006-11108',245900,156720,148884,0,'TNhxWB2TOJ','169939686'],['제너럴아이디어','F','UNISEX 빈티지 플리스 풀오버 [2COL] / GF3USS006',79000,60000,0,0,'UaDXyhexG8','172284869']]],
+'패션가이드 워노티디':['p/DgSAmg1yYwo/',[['UGG','F','맨즈 남성 어그 타스만 II 1174671-BLK',198000,124800,0,0,'9Qj9PJjkd4','167279538'],['무센트','F','포즌 믹스 레터링 맨투맨 남녀공용 (2컬러)',64000,42900,0,0,'RdFDwJJlug','172663143'],['무센트','F','로잔 호피 메탈 로고 숄더백 남녀공용',154000,99900,0,0,'6MuCjTr7G9','168821797'],['무센트','F','녹센 백 크로스 레더 패치 맨투맨 남녀공용 (2컬러)',128500,120350,0,0,'MZsqlHqyPd','166201230'],['코이리스','F','노어 퀼팅 버튼 블루종 자켓 남녀공용 (2컬러)',191000,149000,0,0,'zM0RFQndOO','168200937'],['레프트서울','F','[남녀공용] 무스탕 집업 봄버 자켓',189000,122850,0,0,'roRK4dlQh4','172148528']]],
+'안광만':['reel/DgXXevPzRUU/',[['호카','F','1168450 BCKT 마파테 스피드 4 라이트 러닝화 스니커즈',389000,175500,0,0,'8jaAgwkDZ5','168963905'],['어반드레스','F','트랙 88 더블 턱 릴렉스 새깅 팬츠_3COL',87000,45675,43391,0,'zIF8N0dvyX','172130262'],['온','G','클라우드 6 WP BLACK 3WF1005 1043',345600,192880,183236,0,'tFZx6nOyiN','167028480']]],
+'해피가이정호':['p/DgXJGV5JGj9/',[['UGG','F','맨즈 남성 어그 타스만 II 1174671-BLK',198000,124800,0,0,'9Qj9PJjkd4','167279538'],['아디다스','F','삼바 OG 코어 블랙 B75807',149000,78750,0,0,'6zHNbGIRZn','130755488'],['코이리스','F','루트 베이직 숄더백 남녀공용 (3컬러)',42700,32900,0,0,'hObmnZwEVO','168259747'],['제너럴아이디어','F','UNISEX 폴딩밴드 배색 핑거홀 집업 플리스 [3COL] / GF3UJK007',109000,83000,0,0,'ZB2pUj5adX','172180343'],['코이리스','F','베일드 골지 언발란스 투웨이 후드 집업 남녀공용',178000,139000,0,0,'ROc8awy4m6','168505367']]],
+'신상목':['p/DgXQHxvTH_-/',[['메디힐','B','[1+1] 마데카소사이드 수분 선세럼 흔적 리페어 50g (+선세럼 2ml 3매 추가 증정)',44000,23400,22230,0,'7dczxi0hb9','168313730'],['닥터자르트','B','[1+1/수분에센스] 바이탈 하이드라 솔루션 하이드로 플럼프 트리트먼트 에센스 150ml X 2개',72000,28800,27360,0,'JPyMlury4k','172051467'],['닥터자르트','B','[3개] 파워 더마 베리어 크림 80ml X 3개',105000,36750,34913,0,'rnYysWYvzO','172894607']]],
+'재원':['share/GnYvEBaww',[['제너럴아이디어','F','MAN 브이넥 레이어드 헨리넥 니트',89000,67000,0,0,'DxlXtkrePq','173126421'],['UGG','F','맨즈 남성 어그 뉴만 1113631-CHE',238000,138840,0,0,'fpSjn2JY6g','172713313'],['코이리스','F','어빈 누빔 하프 코트 남녀공용',191000,149000,0,0,'ypIqZNfj2t','168276078'],['레프트서울','F','[남녀공용] 신세틱 스웨이드 무스탕 자켓 [블랙]',199000,129350,0,0,'9sniO3encj','172148516']]],
+'허청년':['p/DgXItsWSKle/',[['뉴발란스','F','남여공용 운동화 740 블랙 U740BM2',239000,90000,0,0,'Q6zif0AZCC','167200902'],['호카','G','1168450 BCKT 마파테 스피드 4 라이트 런닝화 스니커즈',410400,186400,177080,0,'POjUdzFC88','171378910'],['UGG','F','맨즈 남성 어그 타스만 II 1174671-CHE',198000,124020,0,0,'W3iISziZ3N','167279464']]],
+'홍또기':['p/DgT691az2T4/',[['어반드레스','F','Vintage Art Leather Over-fit Puffer_2Colors',138000,77280,73416,0,'yGvoXaTF3K','167664226'],['스파오','F','덤블 우븐 배색집업_SPFZG4TC04',69900,59415,56444,0,'MdiTluQtAm','172330759'],['코이리스','F','노어 퀼팅 버튼 블루종 자켓',191000,149000,0,0,'zM0RFQndOO','168200937']]],
+'중구난방':['reel/DgR4D6bq-87/',[['UGG','F','맨즈 남성 어그 타스만 II 1174671-BLK',198000,124800,0,0,'9Qj9PJjkd4','167279538'],['메종마르지엘라','B','재즈클럽 오 드 뚜왈렛 100ml 네롤리향',240000,109900,0,0,'98NS1uAv82','165948574'],['다슈','B','[남친선물] 맨즈 워터 스냅 컬러 립밤 4g',15000,12800,12160,0,'ALDesQQOCe','167151528'],['다슈','B','[웨트헤어/젖은머리] 데일리 웨트 컬크림 150ml',52000,12000,11400,0,'iMron71HWZ','156188797']]],
+'박준성':['p/DgXHXVmiaHP/',[['에잇세컨즈','F','내추럴 칼라넥 피쉬테일 파카',129900,51900,0,0,'WXkxQ9hwIi','168837260'],['제너럴아이디어','F','UNISEX 스트라이프 플리스 집업 [2COL] / GF3UJP010',149000,114000,0,0,'kTYvg423JD','172284446'],['무센트','F','[핀뱃지 증정] 몰렌 플랩 후드 더플 숏 코트 남녀공용 (2컬러)',214200,200690,0,0,'bhtV1JIJsY','166951210'],['폴로랄프로렌','F','PC1047-032 포니 프린지 머플러',179000,97500,0,'L열 미기재','S3JOjVRO2E','167403539']]],
+'디제로':['p/DgPqXmYy_9-/',[['팀버랜드','F','남성 6인치 워터프루프 워커 부츠 TB0A5RNW754 (TB110061713)',325000,154440,0,0,'pSibQFD8KC','172746913'],['세티스파이','G','SATISFY 더 락커 스니커즈 앤틱 화이트 40002-11000',530400,254000,241300,0,'TZc0mzkBFG','169939711'],['에잇세컨즈','F','나일론 맥코트 애쉬 (45623TMME4)',99900,39900,0,0,'Ap6rxHhzcK','168837309']]],
+'박병철':['p/DgXDJYxzl0Y/',[['살로몬','F','XT-6 익스팬스 블랙 에보니 L41741300',409000,194220,0,0,'VSlTUS2vRE','168508174'],['UGG','F','맨즈 남성 어그 뉴만 1113631-CHE',238000,138840,0,0,'fpSjn2JY6g','172713313'],['팀버랜드','F','6인치 프리미엄 워커 부츠 TB0A5RNWW05',308000,138840,0,0,'Nqcx2DUa15','172886117']]],
+'김응룡':['p/DgXS5fNzM4f/',[['메종마르지엘라','B','재즈클럽 오 드 뚜왈렛 100ml 네롤리향',240000,109900,0,0,'98NS1uAv82','165948574'],['카시오','F','LA670WD-1DF (LA670WD-1) 디지털 스퀘어 빈티지 레트로 메탈시계',64900,35800,0,0,'c6RxszTxdU','163850554'],['온','G','클라우드 X 4 AD BLACK ASPHALT 3WF1017 0397',307200,176000,167200,'출고 불가로 미진행','VGNBa6ebxG','167028484']]],
+'끼주':['p/DgUx5wuyC3i/',[['아디다스','F','삼바 OG 코어 블랙 B75807',149000,78750,0,0,'6zHNbGIRZn','130755488'],['다슈','B','[탱탱한 컬링감] 데일리 볼륨 업 컬크림 150ml',25000,13000,12350,0,'8bA7xNQXuu','156184108'],['아이소이','B','포 맨 모이스춰 닥터 올인원 100ml',33000,20420,19399,0,'FFQlr5Wtrs','173267499']]],
+'하이록':['reel/DgXD2-rzNiv/',[['세티스파이','G','SATISFY 더 락커 스니커즈 앤틱 화이트 40002-11000',530400,254000,241300,0,'TZc0mzkBFG','169939711'],['세티스파이','G','SATISFY 테크실크 8 쇼츠 러닝 반바지 팔콘 12046-91000',408000,214936,204189,0,'8le2jFG9KC','169939691'],['세티스파이','G','SATISFY 모스테크 티셔츠 러닝 반팔티 오프 화이트 WA 11006-11108',245900,156720,148884,0,'TNhxWB2TOJ','169939686']]],
+'허재무':['p/DgXP5bFz_Dj/',[['제너럴아이디어','F','UNISEX 하프넥 헤어리 니트 풀오버 [2COL] / GF3UKP008',79000,67000,0,0,'cH6ZVcRcc7','172652614'],['에스네이처','B','[수분천재SET] 아쿠아 스쿠알란 세럼 50ml + 아쿠아 스쿠알란 수분크림 60ml',49000,35900,34105,0,'3IS6XV3mPw','142535872'],['다슈','B','[탱탱한 컬링감] 데일리 볼륨 업 컬크림 150ml',25000,13000,12350,0,'8bA7xNQXuu','156184108']]]};
+const R=[];for(const c in D)D[c][1].forEach(r=>R.push({id:R.length,c,b:r[0],d:r[1],n:r[2],p:r[3],s:r[4],k:r[5],st:r[6]||'진행',sel:ZZ+r[7],pl:PZ+r[8]}));
+const PL=`F|스파오|칼라넥 카디건_SPCKG49C01|59900|50915|172080650
+F|스파오|플리스 모크넥 긴팔티_SPFWG4VC02|19900|16915|171710847
+F|스파오|덤블 우븐 배색집업_SPFZG4TC04|69900|59415|172330759
+F|스파오|[소프트얀] 헨리넥 니트_SPKWG49C01|49900|42415|171474296
+F|스파오|와플 배색 스티치 긴팔티_SPLWG49C63|35900|30515|171374562
+F|스파오|폴리코튼 후드 풀오버_SPMHG49C03|49900|42415|171073517
+F|스파오|RIVERS 트랙 집업 재킷_SPMZG4TC62|49900|42415|171907925
+F|스파오|[WARM] 코듀로이 와이드 팬츠_SPTCG4VC01|49900|42415|170954899
+F|스파오|[WARM] 코듀로이 와이드 커브드 팬츠_SPTCG4VC02|49900|42415|171834686
+F|스파오|골지 커브드 진_SPTJG49C55|49900|42415|171286894
+F|스파오|[WARM] 스트레이트 진_SPTJG4VC41|49900|42415|172282182
+F|스파오|[WARM] 와이드 진_SPTJG4VC51|49900|42415|172478848
+F|스파오|[WARM] 와이드 커브드 진_SPTJG4VC53|49900|42415|172282163
+F|어반드레스|노아 CN 트랙 팬츠_7Colors|78000|43680|170266790
+F|어반드레스|로그 후드_5COL|98000|48020|172130264
+F|어반드레스|힐 체크 셔츠_4COL|65000|34125|172130279
+F|어반드레스|트랙 88 더블 턱 릴렉스 새깅 팬츠_3COL|87000|45675|172130262
+F|어반드레스|노아 CN 트랙 후디 집업_6COL|98000|48020|172169283
+F|어반드레스|솔렘 체크 셔츠 BURGUNDY|65000|36400|172130266
+F|어반드레스|신시어 체크 셔츠 BROWN|66000|34188|172130273
+F|어반드레스|Vintage Art Leather Over-fit Puffer_2Colors|138000|77280|167664226
+F|어반드레스|Heritage Long Sleeve_2Colors|64000|33600|167629446
+F|어반드레스|Workwear Waffle Long Sleeve_4Colors|58000|34510|167629455
+F|어반드레스|Urban Track Knit_3Colors|98000|58310|167663628
+F|어반드레스|Snow cargo Denim BLACK|78000|36036|168340425
+F|어반드레스|Jason Warmer Knitwear - 4COL|54000|32130|158831909
+F|게스언더웨어|웜터치 밍크 미니멀로고 남성 이지웨어 세트 - 블랙|93000|59000|173253665
+F|게스언더웨어|웜터치 밍크 남성 조거 이지웨어 세트 - 딥그레이|93000|59000|173253696
+F|게스언더웨어|소프트기모 반집업 남성 이지웨어 세트 - 블랙|105000|69000|173253729
+F|게스언더웨어|소프트기모 반집업 남성 이지웨어 세트 - 차콜|105000|69000|173253731
+F|게스언더웨어|소프트기모 반집업 남성 이지웨어 세트 - 다크브라운|105000|69000|173253733
+F|에잇세컨즈|스트라이프 칼라 스웨트셔츠 - 레드|59900|23900|168653504
+F|에잇세컨즈|해비코튼 칼라 스트라이프 긴소매티 - 아이보리|54900|21900|168837384
+F|에잇세컨즈|세미크롭 와플 티셔츠 - 블랙|39900|15900|169172420
+F|에잇세컨즈|스프레이 다잉 긴소매티 - 애쉬|39900|15900|168091851
+F|에잇세컨즈|[리오더] 와플 져지 후드 풀오버 티셔츠 - 라이트 그린|59900|23900|169332579
+F|에잇세컨즈|세미크롭 와플 티셔츠 - 그레이|39900|15900|169172411
+F|에잇세컨즈|가먼트다잉 와플 디스트로이드 집업 아우터 - 애쉬|79900|31900|167970452
+F|에잇세컨즈|코튼나일론 셋업 재킷 - 블랙|89900|35900|169053897
+F|에잇세컨즈|코튼나일론 셋업 재킷 - 블랙|99900|39900|168653292
+F|에잇세컨즈|라이트 웨이트 셋업 재킷 - 애쉬|89900|35900|169172350
+F|에잇세컨즈|[인플루언서 PICK] 프리미엄 데님 워싱 셔츠 - 스카이블루|64900|25900|168858184
+F|에잇세컨즈|프리미엄 데님 워싱 셔츠 - 블루|64900|25900|168858170
+F|에잇세컨즈|[인플루언서 PICK] 리넨 블렌디드 워크 셔켓 - 네이비|69900|27900|169296481
+F|에잇세컨즈|내추럴 칼라넥 피쉬테일 파카 - 애쉬|129900|51900|168837260
+F|에잇세컨즈|[인플루언서 PICK] 체크 블루종 - 애쉬|79900|31900|169399613
+F|에잇세컨즈|[인플루언서 PICK] 집업 초어 재킷 - 브라운|99900|39900|168837241
+F|에잇세컨즈|코튼 이부직 드리즐러 재킷 - 블랙|99900|39900|168653409
+F|에잇세컨즈|[인플루언서 PICK] 리넨혼방 칼라넥 블루종 - 브라운|89900|35900|169295799
+F|에잇세컨즈|폴리 피치 MA-1 - 베이지|99900|39900|168091078
+F|에잇세컨즈|나일론 맥코트 - 애쉬|99900|39900|168837309
+F|트랜드메카|AMI BFUSW235 730 001 아미 드 꾀흐 스몰 하트 로고 공용 후드티|559000|355000|161421916
+F|트랜드메카|AMI BFUTS235 724 001 아미 드 꾀흐 스몰 하트 로고 공용 긴팔티|340000|191900|161733850
+F|트랜드메카|AMI HKS826 001 009 아미 드 꾀흐 스몰 하트 로고 남성 니트|579000|329000|165409559
+F|트랜드메카|폴로랄프로렌 PC1047-032 포니 프린지 머플러|179000|125000|167403539
+F|트랜드메카|폴로랄프로렌 PC1047-236 포니 프린지 머플러|179000|125000|167403534
+F|트랜드메카|폴로랄프로렌 PC1047-106 포니 프린지 머플러|179000|125000|167471536
+F|트랜드메카|카시오 LA670WD-1DF (LA670WD-1) 디지털 스퀘어 빈티지 레트로 여성 메탈시계|64900|45900|163850554
+F|트랜드메카|호카 1168450 BCKT 마파테 스피드 4 라이트 러닝화 스니커즈|389000|235000|168963905
+F|트랜드메카|호카 1176531 BBLC 아라히 9 러닝화 스니커즈|339000|235000|171924758
+F|트랜드메카|호카 1177538 BBLC 클리프톤 11 와이드 러닝화 스니커즈|339000|239000|171924764
+F|마뗑킴|STITCH POINT HIGH NECK JUMPER|258000|206400|171378381
+F|두마로|[당일 출고][지그재그볼캡1위] 쿤스트하우스 코튼 볼캡 (39COLORS)|19960|15968|154372757
+F|두마로|[HOT PICK]하우스 로고 코튼 볼캡 (12COLORS)|19960|15968|170464798
+F|두마로|[단종PICK]시그니처 스타 로고 볼캡 (29COLORS)|19960|15968|170116923
+F|두마로|[당일 출고] kindheit 코튼 볼캡 (6COLORS)|19960|15968|173071191
+F|두마로|[당일 출고] 빈티지 R 코튼 볼캡 (5COLORS)|19960|15968|172483723
+F|두마로|[당일 출고] 네빌 플러피 머플러 (17COLORS)|24000|16800|172576770
+F|두마로|[당일 출고] 해리 플랫 머플러 (10COLORS)|24000|16800|172576767
+F|무센트|로잔 호피 메탈 로고 숄더백 남녀공용|154000|99900|168821797
+F|무센트|엔보 스프레이 로고 비니 남녀공용 (2컬러)|49900|29900|169400269
+F|무센트|사하라 그라데이션 십자가 후드 집업 남녀공용 (2컬러)|83200|59900|165324649
+F|무센트|아드리안 백 레더 루즈핏 니트 남녀공용 (4컬러)|57000|39900|168305336
+F|무센트|포즌 믹스 레터링 맨투맨 남녀공용 (2컬러)|64000|42900|172663143
+F|무센트|와디 아플리케 로고 후드 티 남녀공용 (2컬러)|135600|94900|165603359
+F|무센트|시우드 6 핀턱 와이드 스웻 팬츠 남녀공용 (4컬러)|57000|57000|166047468
+F|무센트|마셀 크롭 스웨이드 자켓 남녀공용|177000|129000|172661522
+F|무센트|피스톨 더블 크로스 와이드 스웻 팬츠 남녀공용 (2컬러)|84900|56900|172663983
+F|무센트|알렌 이글 투웨이 후드집업 남녀공용|120500|69900|171752998
+F|무센트|센틱 메탈 로고 프론트 벨티드 레더 숄더백 남녀공용|85600|85600|165265456
+F|무센트|헤르네 트랙 라인 레글런 루즈핏 니트 남녀공용 (3컬러)|128400|120350|155521709
+F|무센트|멀시 아일렛 반달 미니 크로스백 남녀공용|78400|54900|161167967
+F|무센트|베리오 트리거 빈티지 로고 비니 남녀공용|48900|29900|169399900
+F|무센트|[핀뱃지 증정] 몰렌 플랩 후드 더플 숏 코트 남녀공용 (2컬러)|214200|200690|166951210
+F|무센트|멀린 컴팩트 레더 숄더백 남녀공용 (3컬러)|66500|66500|158776361
+F|무센트|리베라 카모 크로스 배색 나그랑 후드집업 남녀공용 (2컬러)|284300|284300|167349853
+F|무센트|단트 체크 긴팔 셔츠 남녀공용|78400|78400|165692125
+F|무센트|플레아 스트라이프 후드 집업 남녀공용|122800|85900|167520944
+F|무센트|비루스 메탈 로고 에나멜 2벨트 포켓 숄더백 남녀공용|89900|89900|162241908
+F|무센트|플렌 2 포켓 나일론 빅 백팩 (남녀공용)|99900|99900|157117628
+F|무센트|루셀 메탈 로고 셔링 크로스백 남녀공용|79900|79900|162242143
+F|무센트|사르 호피 엔젤 후드집업 남녀공용 (2컬러)|85600|59900|167896527
+F|무센트|녹센 백 크로스 레더 패치 맨투맨 남녀공용 (2컬러)|128500|120350|166201230
+F|무센트|아라 메탈 로고 미니 숄더백 남녀공용|71200|71200|167255854
+F|무센트|루인 메탈 로고 바게트백 남녀공용|109900|109900|162242303
+F|무센트|루마 메탈 로고 레더 크로스 숄더백 남녀공용|103300|59900|170450156
+F|무센트|시에라 호피 하트 스몰 로고 후드 티 남녀공용 (2컬러)|85600|59900|168057820
+B|구달|[핑크알로에/총 20매] 순한 마스크 10매+10매|24000|10710|120566398
+B|구달|[데일리수분] 어성초 히알루론 수딩 크림 75ml + 히알루론 수딩 토너 350ml|50000|29925|173177488
+B|더마토리|[2EA/수분결광패드] 히알샷 베리어 패드비 5|52000|19425|173177610
+B|더마토리|[총 10매] 프로 앰플 마스크 5매*2|20000|8910|109569713
+B|더마토리|[2EA/모공청소패드] 살리시닉 포어 트러블 멜팅 패드|48000|17850|141701129
+B|닥터자르트|[3개/직잭단독최대특가] 닥터자르트 파워 더마 베리어 크림 80ml X 3개|105000|36750|172894607
+B|닥터자르트|[1+1/순한보습크림] 닥터자르트 파워 더마 베리어 크림 80ml X 2개|70000|28000|172051574
+B|닥터자르트|[2종세트/트러블케어] 닥터자르트 컨트롤에이 티트리먼트 토너 120ml + 티트리먼트 수딩스팟 15ml +시카크림 15ML증정|48000|19200|172895635
+B|닥터자르트|[1+1] 닥터자르트 컨트롤에이 티트리먼트 토너 120ml X 2개|48000|19200|172895510
+B|닥터자르트|[1+1] 닥터자르트 컨트롤에이 티트리먼트 수딩스팟 15ml X 2개|48000|17000|172855148
+B|닥터자르트|[1+1/수분에센스]닥터자르트 바이탈 하이드라 솔루션 하이드로 플럼프 트리트먼트 에센스 150ml X 2개|72000|28800|172051467
+B|닥터자르트|[1+1/수분크림]닥터자르트 바이탈 하이드라 솔루션 하이드로 플럼프 워터 크림 50ml X 2개|78000|31200|172051514
+B|닥터자르트|[1+1+1/진정크림] 닥터자르트 시카페어 인텐시브 수딩 리페어 크림 50ml X 3개|150000|52500|172051095
+B|닥터자르트|[3종세트]시카페어 인텐시브 수딩 리페어 트리트먼트 로션 150ml + 수딩 리페어 크림 50ml +수딩 리페어 세럼 30ml (+시카 마스크 1매)|146000|43800|172051342
+B|프로티원|[직잭 단독] 프로티원 단백질 쉐이크 파우치형 7팩 7종 택1 + 단백질 바 1BOX 2종 택1|78900|43900|173194287
+B|정샘물|맨 슬림핏 커버로션|30000|22800|167185398
+B|정샘물|맨 슬림핏 누더 쿠션|34000|25840|162359569
+B|정샘물|맨 다크존 컨실러|22000|16720|167185228
+B|낫포유|[체취/등드름] 클리어 바디 미스트 포 맨200ml|32900|15330|164521277
+B|낫포유|[체취/등드름] 클리어 올인원 워시 포 맨 500ml|29900|15320|164521184
+B|낫포유|[발색/립밤] 키스 밤|14900|10800|115262420
+B|뷰티크|[아쿠아 디 파르마] 미르토 디 파나레아 오드뚜왈렛 100ml (레몬향)|300000|119900|164972115
+B|뷰티크|[아쿠아 디 파르마] 피코 디 아말피 오 드 뚜왈렛 우디머스크향 100ml|275000|123900|169027558
+B|뷰티크|[딥티크] 오르페옹 오드퍼퓸 자스민향 EDP 75ml|328000|229900|164972009
+B|뷰티크|[메종마르지엘라] 재즈클럽 오 드 뚜왈렛 100ml 네롤리향|240000|109900|165948574
+B|뷰티크|[비오템] 아쿠아 파워 어드밴스드 젤 프로 100ml|92000|59900|172083270
+B|뷰티크|[조말론] 조말론 런던 우드 세이지 앤 씨 솔트 오 드 코롱 아로마틱그린향 100ml|235000|129900|160398814
+B|뷰티크|[조말론] 블랙베리 앤 베이 코롱 100ml (블랙베리향)|235000|129900|161980550
+B|뷰티크|[톰포드]톰포드 블랙오키드 EDP 100ml|310000|189900|167940326
+B|뷰티크|[톰포드] 톰포드 오드 우드 EDP 50ml (샌달우드향)|422000|289000|169905684
+B|뷰티크|[톰포드] 톰포드 화이트 스웨이드 EDP 50ml|422000|269000|169905696
+B|뷰티크|[프레데릭말] 뮤스크 라바줴 EDP 50ml|398000|299900|172032866
+B|메이크프렘|인테카 토너 200ml + 인테카 속수분 앰플 40ml (+ 인테카 수딩크림 10ml 증정)|46000|28520|172478930
+B|메이크프렘|[진정 장벽]인테카 수딩 크림 80ml (+인테카 패드2매 증정)|32000|21760|114140572
+B|라보에이치|[직잭ONLY] 라보에이치 탈모증상완화 쿨링 노세범 샴푸 400ml+400ml 리필 + 50ml 증정|47500|25410|149059591
+B|일리윤|일리윤 세라마이드 아토 로션 564ml 1입 + 증정3매|26200|15550|132747786
+B|아이소이|[직잭온리][스팟패치15매증정] 아크니 닥터 퍼스트 스피디 스팟 14ml +스팟 패치 60매 세트|34700|17430|169531328
+B|아이소이|포 맨 아크니 닥터 올인원 100ml|33000|20420|173267500
+B|아이소이|포 맨 모이스춰 닥터 올인원 100ml|33000|20420|173267499
+B|에스네이처|[대용량+증정] 에스네이처 아쿠아 스쿠알란 수분크림 80ml (+선크림 8ml)|35000|25900|141081648
+B|에스네이처|[수분천재SET] 에스네이처 아쿠아 스쿠알란 세럼 50ml+아쿠아 스쿠알란 수분크림 60ml|49000|35900|142535872
+B|에스네이처|[직잭단독/화장솜 증정] 에스네이처 아쿠아 오아시스 토너 210ml 더블+화장솜 기획|40000|18900|172845052
+B|에스네이처|[속수분쿨링] 에스네이처 아쿠아 오아시스 수분 젤크림 80ml (증정: 카밍패드 2매)|32000|28900|141082169
+B|메디힐|[총 20매] 마스크팩 1위 에센셜 마스크 팩 7종 10매+10매 (교차 가능/티트리/마데카소사이드/콜라겐/히알루/비타민씨/세라마이드/피디알엔)|40000|19900|125039548
+B|메디힐|[1+1] 마데카소사이드 수분 선세럼 흔적 리페어 50g (+선세럼 2ml 3매 추가 증정)|44000|23400|168313730
+B|토리든|[2종세트] 토리든 다이브인 저분자 히알루론산 세럼 50ml+40ml (+다이브인 수딩크림 2ml*3매+모공마스크 1매)|48000|25200|131280349
+B|토리든|토리든 다이브인 저분자 히알루론산 세럼 50ml+50ml+40ml+(다이브인 토너50ml+다이브인 크림 2ml*3개)|64000|35910|163929325
+B|토리든|토리든 다이브인 포맨 저분자 히알루론산 올인원 200g|24000|15960|151514403
+B|스킨푸드|수분진정/당근패드 캐롯 카로틴 카밍 워터 패드 60매+증정(캐롯 카로틴 밸런싱 클렌징 폼 30ml)|26000|15400|120298675
+B|스킨푸드|[2개] 뽀득에그폼 에그 화이트 퍼펙트 포어 클렌징폼 150ml+증정(에그화이트포어마스크20g*2ea)|22000|12600|111579572
+B|이니스프리|[NEW] 레티놀 시카 포맨 모공 흔적 올인원|30000|20000|172598691
+B|에스트라|에스트라 아토베리어365 로션150ml x 3개|99000|70538|170499266
+B|에스트라|에스트라 아토베리어365 크림 80ML * 3개|99000|70538|142333266
+B|다슈|[앞머리 뿌리볼륨] 다슈 데일리 볼륨픽 오리지널/슬림ver 2종택1|30000|13900|156075403
+B|다슈|[탱탱한 컬링감] 다슈 데일리 볼륨 업 컬크림 150ml|25000|13000|156184108
+B|다슈|[웨트헤어/젖은머리] 다슈 데일리 웨트 컬크림 150ml|52000|12000|156188797
+B|다슈|다슈 맨즈 컬러 체인지 립밤 2종 3.9g|30000|7560|167151358
+B|다슈|[남친선물] 다슈 맨즈 워터 스냅 컬러 립밤 4g|15000|12800|167151528`.split('\n').map(l=>{const a=l.split('|');return{d:a[0],b:a[1],n:a[2],p:+a[3],s:+a[4],pl:PZ+a[5]}});
+const PS=(x,f,o,d)=>{const v=((S.pd||{})[x.r.pl]||{})[f]??d;return `<select data-pd="${esc(x.r.pl)}" data-f="${f}">${o.map(t=>`<option${t==v?' selected':''}>${t}</option>`).join('')}</select>`};
+const GD=`<div class="card"><h3>기본 안내 · 크리에이터 혜택</h3><p>11월 직잭팟을 맞아 지그재그가 처음으로 남성 크리에이터와 협업하는 기획이에요. 스윙스·빠더너스 채널 협업 영상은 참고용이에요.</p><ul><li>크리에이터 링크 전용 시크릿 쿠폰: 직잭팟 최대 할인 쿠폰과 함께 쓰는 3,000원 추가 할인</li><li>앱에는 노출되지 않고 전용 링크로 접속한 고객만 사용, 사용 기준 선착순 100명</li></ul></div>
+<div class="card" style="margin-top:10px"><h3>콘텐츠 촬영 가이드</h3><p>주제: “11월 블프 지그재그 남성 추천템” (채널 무드에 맞게 상세 기획). 직잭팟 컨셉은 “언제 어디서 터질지 모르는 혜택”이고, 매일 핫딴/최저가/래플이 바뀝니다.</p><ol><li>추천 제품 중 3개 이상 필수 셀렉 후 소개 방법 택1: ① 상품 상세페이지 캡처로 할인 소식 안내 ② 직접 착용하고 “지그재그에 남성 타겟 제품이 생각보다 많다”는 점 어필 ③ “여성패션앱에서 나도 쇼핑할 수 있을까?” 같은 크리에이티브 기획. ZIGZAG 구매 / 직잭팟 / 지그재그 블랙프라이데이 등 앱 언급은 필수</li><li>자유로운 리뷰는 가능하지만 부정적인 클레임 내용은 지양</li><li>스윙스/빠더너스 직접 언급 지양 (2차 활용 계약 제한으로 법적 이슈 가능)</li><li>협찬 받은 제품은 영상 내 필수 착용, 최소 15초 이상 노출</li><li>직잭팟 혜택 중 택1 언급: ① 남성 뷰티라인 (남성 스킨로션·비비크림·향수 등 최최저가) ② 래플/뽑기 이벤트 (명품 래플 매일, 포인트 뽑기 매일). 영상 내 언급 또는 캡션/고정댓글에 포함</li></ol></div>
+<div class="card" style="margin-top:10px"><h3>업로드 가이드</h3><p>제품 링크 필수 노출: 댓글 → DM, 스토리 하이라이트 3일 유지, 프로필 링크 3일 게시 중 택1.</p><ol><li>zigzag 공식계정(@zigzag_korea) 태그</li><li>캡션 필수: 직잭팟 기간 12/2(수) 자정까지 / 링크를 통해서만 제공되는 “팔로워 전용 3,000원 추가 할인” / 제품 링크 노출 방식(자동 DM, 스토리 하이라이트, 프로필 링크 3일). 링크는 지그재그에서 제공</li><li>영상 커버에 지그재그 직잭팟 로고 또는 핑크박스가 잘 보이게 연출</li></ol></div>
+<div class="card" style="margin-top:10px"><h3>FAQ</h3><ul><li>협찬 제품은 회수 없이 “제공”으로 진행</li><li>소개 아이템 리스트를 전달하면 ZIGZAG가 크리에이터 전용 링크를 전달</li><li>콘텐츠 광고 섭외비는 온더룩을 통해 정산</li></ul></div>`;
+const GUIDE='https://croquis.notion.site/41b3dd4dd5b180a7a05ff0991f80fa1e';
+let S={cr:{},it:{},log:[]};try{S=Object.assign(S,JSON.parse(localStorage.getItem('dash1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('dash1',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>n?'₩'+n.toLocaleString('ko-KR'):'';
+const ov=r=>Object.assign({},r,S.it[r.id]||{});
+const P={
+'레슬패션':['55,323','2,500,000','rastle__fashion','','','1130','','','자동 DM 발송','홍의성 / 경기도 남양주시 별내동 974 에이스하이엔드타워별내 1동 제7층 제706호 / 010-9290-7140','','레프트서울 스웨이드 무스탕 카멜 L / 스파오 헨리넥 니트 L / 무센트 플레아 후드집업 / 코이리스 골지 후드집업 블랙',0],
+'써기':['5,889','300,000','yerniz_','1120','1126','1127','','지그재그 써기님 영상 초안 / 써기님 썸네일','자동 DM 발송','김민석 / 제주특별자치도 제주시 한림읍 한림중앙로 61-7, 302호 (삼영노블리안아파트2차) / 010-2694-3584','협찬 미지원건 주문 완료 / 협찬 지원건 출고 요청 완료','누드프로젝트 맨해튼 스티치 후디 올리브 M / 팀버랜드 워커 270 / 프로티원 쉐이크+바 / 낫포유 키스밤 / 세티스파이 모스테크 티 M / 제너럴아이디어 플리스 네이비 M',1],
+'패션가이드 워노티디':['168,000','3,150,000','wonotd.fashion.guide','1120','1125','1128','[온더룩] 워노티디X지그재그_기획안.docx','[온더룩] 워노티디 X 지그재그','자동 DM 발송','허원호 / 경기도 양주시 광사동 해동마을 신도브래뉴 104동 602호 / 010-6667-2971','협찬 미지원건 주문 완료 / 협찬 지원건 출고 요청 완료','UGG 타스만II 블랙 270 / 무센트 맨투맨·숄더백·녹센 맨투맨 블랙 프리 / 코이리스 블루종 차콜 프리 / 레프트서울 무스탕 카멜 XL (기획: 지그재그에 남성 타겟 제품이 많다는 점 어필)',1],
+'안광만':['56,909','1,500,000','k__man_do','1124','1127','1130','[안광만] 지그재그 기획안.docx','','','안광만 / 서울특별시 강동구 천호동 557 606호 / 010-5794-5291','호카·트랙88 협찬 출고 요청 / 온 클라우드6 직진-바로출고가능','호카 마파테 9.5 / 살로몬 XT-6 280 / 어반드레스 새깅팬츠 워싱블랙 L / 온 클라우드6 9.5',1],
+'해피가이정호':['84,960','6,000,000','happy_guy_fashion','1123','1127','1130','지그재그 X 해피가이정호 숏폼 협업 기획안 (11월 직잭팟)','','프로필 링크 3일간 게시','김정호 / 광주광역시 동구 동명로67번길 13 (에스에이치 빌딩 4층) / 010-7224-6063','11/17 (아디다스, 어그) 출고, 이외건도 주문 완료 (로젠) · 11/20 제품 도착 기준 진행 가능','UGG 타스만II 280 / 아디다스 삼바 280 / 루트 숄더백 차콜 / 제너럴아이디어 핑거홀 플리스 차콜 L / 코이리스 후드집업 블랙 F',0,'2026-11-17','91353787136'],
+'신상목':['13,744','2,000,000','shin_mox','1124','1127','1130','[신상목] 지그재그 기획안','','인스타그램 스토리 하이라이트','신상목 / 동작구 사당로20나길 57 KCC아파트 101동 204호 / 010-7536-1816','','메디힐 1+1 선세럼 / 닥터자르트 에센스 1+1 / 닥터자르트 베리어 크림 3개',0],
+'재원':['49,059','1,200,000','sss.j1','','','1127','지그재그 X 재원 협업 기획안','재원님 영상 초안','','신재원 / 서울특별시 성동구 무학봉15가길 13 401호 / 010-3531-4048','제너럴아이디어(협찬 미지원 67,000원), UGG(협찬 미지원 133,500원), 코이리스·레프트서울 협찬 지원','제너럴아이디어 헨리넥 니트 차콜 L / UGG 뉴만 / 코이리스 하프코트 블랙 프리 / 레프트서울 스웨이드 무스탕 블랙 L',0],
+'허청년':['11,699','500,000','heolock','1123','1127','1130','허청년_지그재그_광고기획안','[허청년] 지그재그 편집본.mp4','프로필 링크 3일간 게시','허찬우 / 충청북도 청주시 서원구 개신동590 개신주공3단지 304동 702호 / 010-6536-3097','온·세티스파이 직진-바로출고가능','자라 워시드 코튼 집업 다크그레이 L / 온 클라우드6 US7.5 / 세티스파이 락커 US7 / 호카 마파테 7 / UGG 타스만II CHE 250 / 뉴발란스 740 250',0],
+'홍또기':['27,006','1,500,000','hongthuglife','1124','1126','1130','광고 기획안.docx','','프로필 링크 3일간 게시','장홍석 / 충북 청주시 흥덕구 오송읍 봉산리 1167번지 401호 / 010-6602-2139','','어반드레스 퍼퍼 블랙 F / 스파오 덤블 집업 mix L / 코이리스 블루종 블랙 F',0],
+'중구난방':['18,089','2,000,000','jo0ong_9','','','1128','[중구난방 X 지그재그] 기획안','[중구난방] 지그재그 편집본.mp4','인스타그램 스토리 하이라이트','장준규 / 서울시 도봉구 도봉로150마길 34 101동 904호 / 010-8411-8406','UGG(미지원, 선결제 160,000원)·마르지엘라(선결제 157,000원) 크리에이터 선결제 완료 · 구매 영수증 드라이브 · 다슈 2종 협찬 출고 요청','UGG 타스만II 블랙(미지원) / 프레데릭말 뮤스크 라바줴 EDP 50ml / 메종마르지엘라 재즈클럽(미지원) / 다슈 립밤 / 다슈 웨트 컬크림',1],
+'박준성':['22,369','1,300,000','0ool5__','','','1130','','','자동 DM 발송','박준성 / 서울 노원구 동일로 176길 19-13 상현 H빌 205호 / 010-3655-0744','에잇세컨즈·제너럴아이디어 크리에이터 선구매 완료(협찬 미지원) · 무센트 협찬 지원 출고 요청 · 구매 영수증 드라이브','에잇세컨즈 파카 애쉬 L / 제너럴아이디어 스트라이프 플리스 M / 무센트 몰렌 더플코트 차콜 프리',1],
+'디제로':['12,927','600,000','00_dy_artist','1120','1124','1127','온더룩 기획안_디제로','[디제로] 지그재그 편집본.mov','인스타그램 스토리 하이라이트','김동영 / 경기도 파주시 문산읍 당동1로 11 자연앤 꿈에그린 602동 1303호 / 010-6556-2114','협찬 미지원건 주문 완료 / 협찬 지원건 출고 요청 완료','팀버랜드 워커 275 / 세티스파이 락커 US8 / 에잇세컨즈 맥코트 XL / 자라 유틸리티 파카 네이비 XL / 버쉬카 봄버 브라운 L / 프레데릭말 뮤스크 라바줴',1],
+'박병철':['4,402','650,000','parkootd','1125','1127','1130','[박병철] 지그재그 기획안.pdf','[박병철] 지그재그 편집본 / 썸네일','','박병철 / 부산 영도구 영선대로 107, 4층 / 010-3310-9848','크리에이터 주문 완료 (영수증)','살로몬 XT-6 280 / UGG 뉴만 280 / 팀버랜드 워커 블랙 280',0],
+'김응룡':['58,000','1,200,000','yesdragon_','1124','1127','1130','지그재그X김응룡 기획안','[김응룡] 지그재그 편집본.mov','자동 DM 발송','김응룡 / 서울특별시 영등포구 영등포로27길 19 2층 / 010-8030-9951','마르지엘라 직진-바로출고가능','마르지엘라 재즈클럽 / 카시오 LA670WD / 온 클라우드 X4 265 / 온 클라우드6 270',0],
+'끼주':['42,899','1,500,000','ggggggi_ju','1124','1127','1129','[온더룩] 끼주X지그재그 기획안_수정본','','자동 DM 발송 (팔로워 전용 3천원 쿠폰이 아니라 추가 5% 할인 쿠폰)','김기주 / 서울 성북구 화랑로18길 73-13 2층 101호 / 010-8564-9419','','아디다스 삼바 / 다슈 볼륨업 컬크림 / 아이소이 포맨 올인원',0],
+'하이록':['62,000','1,500,000','hi_rokkkk','1120','1127','1130','','261130_지그재그 영상','자동 DM 발송','이경록 / 서울시 성동구 천호대로 438 퀀텀뷰 1903호 / 010-8602-0131','','세티스파이 락커 US8 / 테크실크 8 쇼츠 S / 모스테크 티 M / (추가) 모스테크 선블리치드 M, 스페이스O 5 쇼츠 S, 테크실크 쇼츠 올리브 S',0],
+'허재무':['33,000','1,250,000','jaemooda','1123','1127','1130','허재무X지그재그 기획안','[허재무] 지그재그 편집본.mp4','자동 DM 발송','허재무 / 서울 광진구 능동 164-1 201호 / 010-2002-7069','','제너럴아이디어 하프넥 니트 차콜 XL / 에스네이처 세트 / 다슈 컬크림',0]};
+const W={
+'레슬패션':`레프트서울 -[남녀공용] 신세틱 스웨이드 무스탕 자켓 [카멜] L
+스파오 - [소프트얀] 헨리넥 니트_SPKWG49C01 L
+무센트 - 플레아 스트라이프 후드 집업 남녀공용
+코이리스 - 베일드 골지 언발란스 투웨이 후드 집업 남녀공용 블랙`,
+'써기':`- 누드프로젝트 박시핏 맨해튼 스티치 후디 7326 OLIVE M사이즈
+- [팀버랜드] 6인치 프리미엄 워커 부츠 택일 (TB110061713) 270
+- [⭐직잭 단독⭐] 프로티원 단백질 쉐이크 파우치형 7팩 7종 택1 + 단백질 바 1BOX 2종 택1
+- [발색/립밤] 키스 밤
+- [세티스파이] SATISFY 모스테크 티셔츠 러닝 반팔티 MothTech T-Shirt-오프 화이트 WA 11006-11108 - M사이즈
+- UNISEX 빈티지 플리스 풀오버 [2COL] / GF3USS006 navy컬러 m사이즈`,
+'패션가이드 워노티디':`[UGG] 맨즈 남성 어그 타스만 II 1174671-BLK / 블랙 270
+[무센트] 포즌 믹스 레터링 맨투맨 남녀공용 (2컬러) / 블랙 프리
+[무센트] 로잔 호피 메탈 로고 숄더백 남녀공용 / 블랙 프리
+[무센트] 녹센 백 크로스 레더 패치 맨투맨 남녀공용 (2컬러) / 블랙 프리
+[코이리스] 노어 퀼팅 버튼 블루종 자켓 남녀공용 (2컬러) / 차콜 프리
+[레프트서울] [남녀공용] 무스탕 집업 봄버 자켓 [카멜] / 카멜 XL`,
+'안광만':`호카 1168450 BCKT 마파테 스피드 4 라이트 러닝화 스니커즈/ 9.5 사이즈 -협찬 출고 요청
+[살로몬] XT-6 익스팬스 블랙 에보니 L41741300 / 280 사이즈
+트랙 88 더블 턱 릴렉스 새깅 팬츠_3COL / 워싱 블랙 / L SIZE - -협찬 출고 요청
+[온] 클라우드 6 CLOUD 6 WP BLACK BLACK 3WF1005 1043 / 9.5 직진-바로출고가능`,
+'해피가이정호':`- [UGG] 맨즈 남성 어그 타스만 II 1174671-BLK_280
+- 티원글로벌 [아디다스] 삼바 OG 코어 블랙 B75807_280
+- 루트 베이직 숄더백 남녀공용 (3컬러)_ 차콜
+- UNISEX 폴딩밴드 배색 핑거홀 집업 플리스 [3COL] / GF3UJK007 _(차콜)L
+- 베일드 골지 언발란스 투웨이 후드 집업 남녀공용_블랙F`,
+'신상목':`메디힐 168313730 [1+1] 마데카소사이드 수분 선세럼 흔적 리페어 50g (+선세럼 2ml 3매 추가 증정)
+닥터자르트 172051467 [1+1/수분에센스]닥터자르트 바이탈 하이드라 솔루션 하이드로 플럼프 트리트먼트 에센스 150ml X 2개
+닥터자르트 172894607 [3개/직잭단독최대특가] 닥터자르트 파워 더마 베리어 크림 80ml X 3개`,
+'재원':`1. 제너럴아이디어 MAN 브이넥 레이어드 헨리넥 니트 CHARCOAL / L (협찬 미지원 67000원)
+2. [UGG] 맨즈 남성 어그 뉴만 1113631-CHE (협찬 미지원 133500원)
+3. 코이리스 어빈 누빔 하프 코트 남녀공용 Black / Free (협찬 지원)
+4. 레프트서울 [남녀공용] 신세틱 스웨이드 무스탕 자켓 [블랙] 블랙 / L (협찬 지원)`,
+'허청년':`- 자라 0FR PARIS X ZARA 워시드 코튼 페이디드 이펙트 집업 자켓 1063/100/922 DARK GREY (L사이즈)
+- 온 클라우드 6 cloud 6 wp black 3wf1005 1043 (us7.5,255사이즈) 직진-바로출고가능
+- 세티스파이 더락커 스티커즈 운동화 런닝화 앤틱 화이트-40002-11000 (US7, 250사이즈) 직진-바로출고가능
+- 호카 1168450 bckt 마파테 스피드 4 라이트 런닝화 스니커즈 7사이즈
+- [UGG] 맨즈 남성 어그 타스만 II 1174671-CHE 250
+- [뉴발란스] 남여공용 운동화 740 블랙 U740BM2 250`,
+'홍또기':`어반드레스 Vintage Art Leather Over-fit Puffer_2Colors / 블랙 F사이즈
+스파오 / 덤블 우븐 배색집업_SPFZG4TC04 / mix컬러 L사이즈
+코이리스 / 노어 퀼팅 버튼 블루종 블랙 / f사이즈`,
+'중구난방':`-[UGG] 맨즈 남성 어그 타스만 II 1174671-BLK (미지원 / 크리에이터 선결제 완료 - 160,000원)
+-[프레데릭말] 뮤스크 라바줴 EDP 50ml 직진-바로출고가능
+-[메종마르지엘라] 재즈클럽 오 드 뚜왈렛 100ml 네롤리향 직진-바로출고가능 - 크리에이터 선결제 완료 157,000원
+-[남친선물] 다슈 맨즈 워터 스냅 컬러 립밤 4g - 협찬 출고 요청
+-[웨트헤어/젖은머리] 다슈 데일리 웨트 컬크림 150m - 협찬 출고 요청`,
+'박준성':`1. 에잇세컨즈 - 내추럴 칼라넥 피쉬테일 파카 - 애쉬 (L) : 51,900원 [협찬 미지원 / 크리에이터 선구매 완료]
+2. 제너럴아이디어 - UNISEX 스트라이프 플리스 집업 [2COL] / GF3UJP010 (M) : 114,000원 [협찬 미지원 / 크리에이터 선구매 완료]
+3. 무센트 - [핀뱃지 증정] 몰렌 플랩 후드 더플 숏 코트 남녀공용 (2컬러) / Charcoal / Free [협찬 지원 / 출고 요청]`,
+'디제로':`- 팀버랜드 남성 6인치 워터프루프 워커 부츠 TB0A5RNW754 (TB110061713) / 275
+- 새티스파이 더 락커 앤틱 화이트 40002-11000 / US8·260
+- 에잇세컨즈 나일론 맥코트 애쉬 (45623TMME4) XL
+- 자라 레귤러핏 워싱 유틸리티 파카 6786/003/401 / NAVY BLUE / XL
+- 버쉬카 레더 이펙트 퍼넬넥 봄버 자켓 3537/564 / BROWN / L
+- 뮤스크 라바줴 EDP 50ml`,
+'박병철':`1. 살로몬 XT-6 익스팬스 블랙 에보니 (L41741300) - 280
+2. UGG 맨즈 뉴만 (1113631-CHE) -280
+3. 팀버랜드 6인치 프리미엄 워커 부츠 TB0A5RNWW05 -블랙 /280`,
+'김응룡':`뷰티크 165948574 [메종마르지엘라] 재즈클럽 오 드 뚜왈렛 100ml 네롤리향 직진-바로출고가능
+카시오 LA670WD-1DF (LA670WD-1) 디지털 스퀘어 빈티지 레트로 여성 메탈시계
+[온] 클라우드 X 4AD CLOUD X 4 AD BLACK ASPHALT 3WF1017 0397 / 265
+[온] 클라우드 6 CLOUD 6 WP BLACK BLACK 3WF1005 1043 / 270`,
+'끼주':`[아디다스] 삼바 OG 코어 블랙 B75807
+[탱탱한 컬링감] 다슈 데일리 볼륨 업 컬크림 150ml
+포 맨 모이스춰 닥터 올인원 100ml`,
+'하이록':`[세티스파이] SATISFY 더 락커 스니커즈 러닝화 운동화 The Rocker-앤틱 화이트 40002-11000/ US 8 (260mm)
+[세티스파이] SATISFY 테크실크 8 쇼츠 러닝 반바지 TechSilk 8 Shorts-팔콘 12046-91000/ 사이즈: S
+[세티스파이] SATISFY 모스테크 티셔츠 러닝 반팔티 MothTech T-Shirt-오프 화이트 WA 11006-11108/ 사이즈: M
+2. [세티스파이] SATISFY 모스테크 티셔츠 러닝 반팔티 MothTech T-Shirt-선 블리치드 팔콘 11006-91E02/ 사이즈: M
+3. [세티스파이] SATISFY 스페이스O 5 쇼츠 러닝 반바지 Space-O 5 Shorts-블랙 12043-00000/ 사이즈: S
+5. [세티스파이] SATISFY 테크실크 8 쇼츠 러닝 반바지 TechSilk 8 Shorts-밀리터리 올리브 12046-51400/ 사이즈: S`,
+'허재무':`UNISEX 하프넥 헤어리 니트 풀오버 [2COL] / GF3UKP008 - 차콜, XL
+[수분천재SET] 에스네이처 아쿠아 스쿠알란 세럼 50ml+아쿠아 스쿠알란 수분크림 60ml
+[탱탱한 컬링감] 다슈 데일리 볼륨 업 컬크림 150ml`};
+const SD=s=>s?'2026-'+s.slice(0,2)+'-'+s.slice(2):'';
+const cd=c=>{const d=S.cr[c]||(S.cr[c]={}),p=P[c];if(p){const z={fol:p[0],quote:p[1],ig:IG+p[2],coupon:p[8],addr:p[9],sn:p[10],rn:p[9].split(' / ')[0],ad:p[9].split(' / ')[1],ph:p[9].split(' / ')[2],wl:W[c]||'',cr:c=='해피가이정호'?'로젠':'',req:p[12]?'Y':'',ship:p[13]||'',inv:p[14]||''};for(const k in z)if(d[k]===undefined)d[k]=z[k];d.sc=d.sc||{};[['plan',3,6],['edit',4,7],['up',5,0]].forEach(([k,di,ti])=>{const s=d.sc[k]=d.sc[k]||{};if(s.d===undefined)s.d=SD(p[di]);if(s.l===undefined)s.l=ti?p[ti]:(D[c][0]?IG+D[c][0]:'')})}return d};
+function lg(who,field,o,n,detail){if(String(o??'')===String(n??'')&&!detail)return;const row={t:new Date().toLocaleString('ko-KR'),who,field,o:String(o??'')||'(비어있음)',n:String(n??'')||'(비어있음)'};if(detail)row.detail={o:String(detail.o??''),n:String(detail.n??''),kind:detail.kind||'text'};S.log.unshift(row);S.log=S.log.slice(0,300);save();nav();if(tab==='lg')view()}
+let tab='cr',dv='all',q='',only5=false,gdEditing=false,gdBefore='';
+const TABS=[['cr','크리에이터'],['it','협찬 아이템'],['pl','제품 리스트'],['gd','지그재그 가이드'],['lg','변경 기록']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(t=>`<button class="${t[0]==tab?'on':''}" data-tab="${t[0]}">${t[1]}${t[0]=='lg'&&S.log.length?' ('+S.log.length+')':''}</button>`).join('')}
+function view(){nav();const m=document.getElementById('m');
+if(tab=='cr'){m.innerHTML=`<div class="bar"><input id="q" placeholder="크리에이터 검색" value="${esc(q)}"><span class="mu">섭외완료 ${Object.keys(D).length}명 · 아이템 ${R.length}개 · 릴스 견적 합계 ${Object.keys(D).reduce((a,c)=>a+(+String(cd(c).quote||'').replace(/\D/g,'')||0),0).toLocaleString('ko-KR')}원(VAT 별도)</span></div><div class="grid">`+Object.keys(D).filter(c=>c.includes(q)).map(c=>{const rs=R.filter(r=>r.c==c).map(ov),d=cd(c);return`<div class="card c" data-cr="${esc(c)}"><b>${esc(c)}</b><div style="margin-top:7px;display:flex;flex-wrap:wrap;gap:5px">${[['plan','기획안'],['edit','편집본'],['up','업로드']].map(([k,l])=>{const v=(d.sc||{})[k]||{},done=stageDone(c,k),date=v.d?new Date(v.d+'T00:00:00').toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'}):'';return `<span class="chip ${done?'ok':''}">${l}${date?' '+date:''}</span>`}).join('')}</div><div style="margin-top:6px">${d.ship?'<span class="chip ship done">출고 '+esc(d.ship)+'</span>':'<span class="chip ship">출고 전</span>'}${fbN(c)?'<span class="chip wn">수정요청 '+fbN(c)+'</span>':''}</div></div>`}).join('')+'</div>'}
+if(tab=='it'){m.innerHTML=`<div class="bar"><input id="q" placeholder="크리에이터·브랜드·아이템 검색" value="${esc(q)}"><label><input type="checkbox" id="o5" ${only5?'checked':''} style="width:auto"> 5% 적용되는 것만</label></div><div class="tw"><table><tr><th>크리에이터</th><th>브랜드</th><th>사업부</th><th>아이템명</th><th>정상가</th><th>직잭팟 할인가</th><th>5% 중복쿠폰가</th><th>상태</th><th>셀렉 링크</th><th>상품</th></tr>`+R.map(ov).filter(r=>(!q||(r.c+r.b+r.n).includes(q))&&(!only5||r.k)).map(r=>`<tr><td>${esc(r.c)}</td><td>${esc(r.b)}</td><td>${DV[r.d]}</td><td>${esc(r.n)}</td><td class="n">${won(r.p)}</td><td class="n">${won(r.s)}</td><td class="n">${r.k?won(r.k):'<span class="chip">5% 미적용</span>'}</td><td><input data-it="${r.id}" data-f="st" value="${esc(r.st)}" style="min-width:90px"></td><td><input data-it="${r.id}" data-f="sel" value="${esc(r.sel)}" style="min-width:200px"></td><td><a href="${esc(r.pl)}" target="_blank" rel="noopener">보기</a></td></tr>`).join('')+'</table></div>'}
+if(tab=='pl'){const u={};PL.forEach(r=>{u[r.pl]={r,cs:[]}});R.forEach(r=>{(u[r.pl]=u[r.pl]||{r,cs:[]}).cs.push(r.c)});
+m.innerHTML=`<div class="bar">`+[['all','전체'],['F','브랜드패션'],['B','뷰티'],['G','해외병행']].map(x=>`<button class="pill ${dv==x[0]?'on':''}" data-dv="${x[0]}">${x[1]}</button>`).join('')+`</div><div class="tw"><table><tr><th>사업부</th><th>브랜드</th><th>아이템명</th><th>정상가</th><th>직잭팟 할인가</th><th>할인율</th><th>무신사 입점여부</th><th>크리에이터 전용쿠폰</th><th>협찬 지원</th><th>링크</th></tr>`+Object.values(u).filter(x=>dv=='all'||x.r.d==dv).map(x=>`<tr><td>${DV[x.r.d]}</td><td>${esc(x.r.b)}</td><td>${esc(x.r.n)}</td><td class="n">${won(x.r.p)}</td><td class="n">${won(x.r.s)}</td><td class="n">${x.r.p?Math.round((1-x.r.s/x.r.p)*100)+'%':''}</td><td>${PS(x,'m',['','입점','미입점'],'')}</td><td>${PS(x,'c',['','지원','미지원'],x.cs.length?(R.find(r=>r.pl==x.r.pl).k?'지원':'미지원'):'')}</td><td>${PS(x,'s',['','지원','미지원'],'')}</td><td><a href="${esc(x.r.pl)}" target="_blank" rel="noopener">보기</a></td></tr>`).join('')+'</table></div>'}
+if(tab=='gd'){m.innerHTML=`<div class="bar"><a class="btn" href="${GUIDE}" target="_blank" rel="noopener">가이드 원문 확인하기</a><button class="pill" data-gdreset>원문 내용으로 되돌리기</button><span class="mu">가이드 내용을 수정하려면 편집을 눌러주세요.</span><button class="pill ${gdEditing?'on':''}" data-gdtoggle>${gdEditing?'완료':'편집'}</button></div><div id="gd" contenteditable="${gdEditing?'true':'false'}" spellcheck="false" class="${gdEditing?'editing':''}">${S.gd||GD}</div>`}
+if(tab=='lg'){m.innerHTML=S.log.length?`<div class="tw"><table><tr><th>시간</th><th>대상</th><th>항목</th><th>이전</th><th>변경</th></tr>`+S.log.map((l,i)=>`<tr><td>${esc(l.t)}</td><td>${esc(l.who)}</td><td>${esc(l.field)}</td><td>${l.detail?`<button class="pill logmore" data-logdetail="${i}" data-logside="old">이전 자세히</button>`:esc(l.o)}</td><td>${l.detail?`<button class="pill logmore" data-logdetail="${i}" data-logside="new">변경 자세히</button>`:esc(l.n)}</td></tr>`).join('')+'</table></div>':'<p class="mu">아직 수정 기록이 없어요.</p>'}}
+const lkOk=v=>/^(https?:\/\/)?[^\s]+\.[^\s]+$/.test((v||'').trim()),lkH=v=>{v=(v||'').trim();return /^https?:\/\//.test(v)?v:'https://'+v};
+const szf=n=>n>1048576?(n/1048576).toFixed(1)+'MB':Math.max(1,Math.round(n/1024))+'KB';
+const itemsOf=(v,k)=>{if(v.items)return v.items.length?v.items:[{}];const l=String(v.l||'').trim();if(!l)return [{}];const f=t=>/^https?:\/\//.test(t)?{u:t}:{h:t};return k=='plan'?[f(l)]:l.split(' / ').map(t=>f(t.trim()))};
+const stageDone=(c,k)=>{const s=(cd(c).sc||{})[k]||{},its=itemsOf(s,k);return its.some(x=>x.fid||lkOk(x.u)||(k=='edit'&&ctOf(x)=='캡션'&&x.done))};
+const scOf=(c,k)=>{const d=cd(c);d.sc=d.sc||{};const s=d.sc[k]=d.sc[k]||{};if(!s.items)s.items=itemsOf(s,k).map(x=>Object.assign({},x));return s};
+const CT=['초안','캡션','썸네일','수정본','최종본','기타'],ctOf=x=>x.ct||(/썸네일/.test(x.h||'')?'썸네일':/캡션/.test(x.h||'')?'캡션':/최종/.test(x.h||'')?'최종본':/수정본/.test(x.h||'')?'수정본':'초안'),
+ctSel=(at,v)=>`<select class="ct" ${at} data-f="ct">${CT.map(t=>`<option${t==v?' selected':''}>${t}</option>`).join('')}</select>`,
+sh=v=>{v=String(v||'').replace(/\s+/g,' ').trim();return v.length>30?v.slice(0,30)+'… ('+v.length+'자)':v};
+const ask=(msg,ok='삭제')=>new Promise(res=>{const o=document.createElement('div');o.className='cf';o.innerHTML='<div class="cfb"><p>'+esc(msg).replace(/\n/g,'<br>')+'</p><div class="cfa"><button class="pill" data-cf="0">취소</button><button class="pill on" data-cf="1">'+ok+'</button></div></div>';
+const kd=e=>{if(e.key=='Escape')done(false)},done=v=>{o.remove();document.removeEventListener('keydown',kd);res(v)};
+o.addEventListener('click',e=>{if(e.target===o)done(false);else if(e.target.dataset&&e.target.dataset.cf!==undefined)done(e.target.dataset.cf=='1')});document.addEventListener('keydown',kd);document.body.appendChild(o)});
+const toast=m=>{const o=document.createElement('div');o.className='toast';o.textContent=m;document.body.appendChild(o);setTimeout(()=>o.remove(),3500)};
+const FBK=new Set(),fbKey=(c,k,i)=>c+'|'+k+'|'+i,FBS=['브랜드','지그재그','내부'];let FBBY='브랜드';
+const fbBtn=(at,n,on)=>`<button class="pill fbb${on?' on':''}" data-fbt ${at} title="피드백">피드백${n?' '+n:''}</button>`;
+const fbPanel=(at,x,tm,sel)=>`<div class="fbp"><div class="fbph"><span class="mu">피드백을 입력한 뒤 <b>등록</b>을 눌러 저장해 주세요. 닫아도 기존 내용은 삭제되지 않아요.</span><button class="pill" data-fbclose ${at}>입력창 닫기</button></div>${(x.fb||[]).map((f,j)=>`<div class="fbi${f.done?' dn':''}"><label class="fbc" title="반영완료"><input type="checkbox" ${at} data-fbd="${j}"${f.done?' checked':''}></label><div class="fbt"><div class="mu"><span class="chip">${esc(f.by)}</span>${f.t?'<span class="chip">⏱ '+esc(f.t)+'</span>':''}</div><div class="fbx">${esc(f.tx)}</div></div><button class="x2" title="수정" data-fbe="${j}" ${at}>수정</button><button class="x2" title="삭제" data-fbr="${j}" ${at}>✕</button></div>`).join('')}<div class="fbf">${sel||tm?`<div class="fbr">${sel?`<select>${FBS.map(v=>`<option${v==FBBY?' selected':''}>${v}</option>`).join('')}</select>`:''}${tm?'<input data-fbtm placeholder="시점 (예: 0:13)" style="max-width:130px">':''}</div>`:''}<textarea rows="2" placeholder="${sel?'':'브랜드 '}피드백 내용 입력"></textarea><div style="margin-top:6px"><button class="pill on" data-fbadd ${at}>등록</button></div></div></div>`;
+const fbAll=c=>{const sc=cd(c).sc||{},o=[];['plan','edit'].forEach(k=>((sc[k]&&sc[k].items)||[]).forEach(x=>(x.fb||[]).forEach(f=>o.push({k,x,f}))));return o};
+let FBL=false;
+const fbN=c=>fbAll(c).filter(z=>!z.f.done).length;
+const fbList=c=>{const a=fbAll(c),o=a.filter(z=>!z.f.done),d=a.filter(z=>z.f.done),ln=z=>{const target=z.k=='edit'?(z.x.n||z.x.h||ctOf(z.x)): (z.x.n||z.x.h||'기획안');return `<div class="fbs${z.f.done?' dn':''}"><span class="mu">${SL[z.k]} · ${esc(target)}${z.f.t?' · ⏱ '+esc(z.f.t):''}</span> ${esc(z.f.tx)} <span class="mu">— ${esc(z.f.by)}</span></div>`};return o.concat(d).map(ln).join('')};
+const fbSec=c=>{const a=fbAll(c),n=a.filter(z=>!z.f.done).length;return `<div class="sec"><details id="fbl"${FBL?' open':''}><summary>수정요청 모아보기 <span class="mu">미반영 ${n} · 반영완료 ${a.length-n}</span></summary><div class="in">${fbList(c)}</div></details></div>`};
+const itemRow=(e,k,i,x,l)=>{const at=`data-lc="${e}" data-lk="${k}" data-li="${i}"`,ed=k=='edit',ct=ed?ctOf(x):'',sl=ed?ctSel(at,ct):'',fbOn=FBK.has(fbKey(e,k,i)),fb=k=='up'?'':fbBtn(at,(x.fb||[]).filter(f=>!f.done).length,fbOn),pn=k!='up'&&fbOn?fbPanel(at,x,ed&&ct!='캡션'&&ct!='썸네일',false):'',tf=ed&&ct=='수정본'?`<button class="pill fp" data-tofinal ${at} title="문제 없이 확인되면 최종본으로 바꿔요">최종본으로</button>`:'';
+if(ed&&ct=='캡션'){const tx=x.tx||'',pv=tx.split('\n')[0].slice(0,40)+(tx.length>40||tx.includes('\n')?'…':'');
+return `<div class="it capit">${sl}<details class="cap"${x.done?'':' open'}><summary>${tx?esc(pv):'<span class="mu">캡션 내용 없음</span>'}</summary>${x.done?`<div class="capt">${tx?esc(tx):'<span class="mu">(내용 없음)</span>'}</div>`:`<textarea ${at} data-f="tx" rows="${Math.max(4,tx.split('\n').length+1)}" placeholder="캡션 내용 붙여넣기">${esc(tx)}</textarea>`}<div style="margin-top:6px"><button class="pill" data-capdone ${at}>${x.done?'수정':'완료'}</button></div></details>${fb}<button class="x2" title="삭제" data-rm ${at}>✕</button></div>${pn}`}
+if(x.fid)return `<div class="it">${sl}<span class="fl"><svg class="clipico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 12.5 7.1-7.1a4 4 0 0 1 5.7 5.7l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2"/><path d="m6.6 13.9 8.5-8.5"/></svg><a href="#" data-fopen="${esc(x.fid)}" data-ty="${esc(x.ty||'')}" data-fn="${esc(x.n||'')}">${esc(x.n||'파일')}</a>${x.sz?' <span class="mu">'+szf(x.sz)+'</span>':''}</span>${tf}${fb}<button class="x2" title="삭제" data-rm ${at}>✕</button></div>${pn}`;
+const ok=lkOk(x.u);
+return `<div class="it">${sl}<input class="u" ${at} data-f="u" value="${esc(x.u)}" placeholder="${esc(x.h||(ed?ct:l)+' 링크 붙여넣기')}" title="${esc(x.h||'')}"><a class="lk${ok?'':' off'}" href="${ok?esc(lkH(x.u)):'#'}" target="_blank" rel="noopener">열기↗</a>${k=='up'?'':`<label class="pill fileico" title="파일 첨부" aria-label="파일 첨부"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 7.1-7.1a4 4 0 0 1 5.7 5.7l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2"/><path d="m6.6 13.9 8.5-8.5"/></svg><input type="file" hidden multiple ${at} data-fup></label>`}${tf}${fb}<button class="x2" title="삭제" data-rm ${at}>✕</button></div>${pn}`};
+function detail2(c){const d=cd(c),sc=d.sc||{},rs=R.filter(r=>r.c==c).map(ov),I=(k,ph,t)=>`<input ${t?'type="'+t+'" ':''}data-c="${esc(c)}" data-k="${k}" value="${esc(d[k])}" placeholder="${ph||''}">`,T=(k,n)=>`<textarea data-c="${esc(c)}" data-k="${k}" rows="${n}">${esc(d[k])}</textarea>`,dt=(t,b,o)=>`<details${o?' open':''}><summary>${t}</summary><div class="in">${b}</div></details>`,L=(l,i)=>`<div class="row" style="grid-template-columns:80px 1fr"><b>${l}</b>${i}</div>`;
+const sr=[['plan','기획안'],['edit','편집본'],['up','업로드']].map(([k,l])=>{const v=sc[k]||{};return dt(`${l} (일정)`,`<div class="row" style="grid-template-columns:1fr 2fr"><input type="date" data-c="${esc(c)}" data-s="${k}" data-f="d" value="${esc(v.d)}"><input data-c="${esc(c)}" data-s="${k}" data-f="l" value="${esc(v.l)}" placeholder="${k=='up'?'업로드 링크':'제출된 '+l}"></div>`)}).join('');
+document.getElementById('bx').innerHTML=`<button class="x" data-close>×</button><h2 style="margin:0 0 8px">${esc(c)}</h2>`+dt('인스타 링크 / 팔로워 수',(d.ig?`<a href="${esc(d.ig)}" target="_blank" rel="noopener">${esc(d.ig)}</a>`:'')+I('fol','팔로워 수'),1)+dt('IG 릴스 견적 (vat 별도)',I('quote','예: 1,000,000'),1)+dt('배송',dt('배송 정보',L('성함:',I('rn'))+L('전화번호:',I('ph'))+L('주소:',I('ad')),1)+dt('협찬 희망 아이템',T('wl',Math.max(3,(d.wl||'').split('\n').length))+rs.map(r=>`<div class="mu" style="margin-top:6px">${esc(r.n)}<br><a href="${esc(r.sel)}" target="_blank" rel="noopener">${esc(r.sel)}</a>${r.k?'':' <span class="chip">5% 미적용</span>'}</div>`).join(''),1)+dt('출고요청',`<label><input type="checkbox" style="width:auto" data-c="${esc(c)}" data-k="req" ${d.req?'checked':''}> 출고 요청 완료</label>`+T('sn',2))+dt('출고',`<div class="row" style="grid-template-columns:1fr 1fr">${I('ship','','date')}${I('inv','송장번호')}</div>`),1)+dt('세부 일정',sr,1)+dt('쿠폰 링크 노출 방법',T('coupon',2));
+document.getElementById('ov').style.display='block'}
+function detail3(c){const d=cd(c),sc=d.sc||{},rs=R.filter(r=>r.c==c).map(ov),e=esc(c),I=(k,ph,t)=>`<input ${t?'type="'+t+'" ':''}data-c="${e}" data-k="${k}" value="${esc(d[k])}" placeholder="${ph||''}">`,S=(t,b)=>`<div class="sec"><h3>${t}</h3>${b}</div>`,L=(l,i)=>`<div class="row" style="grid-template-columns:80px 1fr"><b>${l}</b>${i}</div>`;
+const sr=[['plan','기획안'],['edit','편집본'],['up','업로드']].map(([k,l])=>{const v=sc[k]||{},its=itemsOf(v,k);return `<div class="sc2"><div class="sch"><b>${l}</b><input type="date" data-c="${e}" data-s="${k}" data-f="d" value="${esc(v.d)}"></div>${its.map((x,i)=>itemRow(e,k,i,x,l)).join('')}${k=='edit'?`<button class="pill" data-add="${k}" data-lc="${e}">+ 추가</button>`:''}</div>`}).join('');
+document.getElementById('bx').innerHTML=`<button class="x" data-close>×</button><h2 style="margin:0 0 8px">${e}</h2>`+S('인스타 링크 / 팔로워 수',(d.ig?`<a href="${esc(d.ig)}" target="_blank" rel="noopener">${esc(d.ig)}</a>`:'')+I('fol','팔로워 수'))+S('IG 릴스 견적 (vat 별도)',I('quote','예: 1,000,000'))+S('배송',`<details><summary>배송 정보</summary><div class="in">${L('성함:',I('rn'))+L('전화번호:',I('ph'))+L('주소:',I('ad'))}</div></details><div class="mu" style="margin:10px 0 4px">협찬 희망 아이템</div><textarea data-c="${e}" data-k="wl" rows="${Math.max(3,(d.wl||'').split('\n').length)}">${esc(d.wl)}</textarea>${rs.map(r=>`<div class="mu" style="margin-top:6px">${esc(r.n)}<br><a href="${esc(r.sel)}" target="_blank" rel="noopener">${esc(r.sel)}</a>${r.k?'':' <span class="chip">5% 미적용</span>'}</div>`).join('')}<div style="margin:10px 0 6px"><label><input type="checkbox" style="width:auto" data-c="${e}" data-k="req" ${d.req?'checked':''}> 출고요청 완료</label></div><details><summary>출고</summary><div class="in"><div class="row" style="grid-template-columns:1fr 1fr 1fr">${I('ship','출고일자','date')}${I('cr','택배사')}${I('inv','송장번호')}</div><textarea data-c="${e}" data-k="sn" rows="2" placeholder="메모">${esc(d.sn)}</textarea></div></details>`)+S('세부 일정',sr)+(fbAll(c).length?fbSec(c):'')+S('쿠폰 링크 노출 방법',`<textarea data-c="${e}" data-k="coupon" rows="2">${esc(d.coupon)}</textarea>`);
+document.getElementById('ov').style.display='block'}
+function detail(c){const d=cd(c),sc=d.sc||{},rs=R.filter(r=>r.c==c).map(ov),f=(k,l,ph)=>`<div class="sec"><h3>${l}</h3><input data-c="${esc(c)}" data-k="${k}" value="${esc(d[k])}" placeholder="${ph||''}"></div>`;
+const sr=[['plan','기획안'],['edit','편집본'],['up','업로드']].map(x=>{const v=sc[x[0]]||{};return`<div class="row"><b>${x[1]}</b><input type="date" data-c="${esc(c)}" data-s="${x[0]}" data-f="d" value="${esc(v.d)}"><input data-c="${esc(c)}" data-s="${x[0]}" data-f="l" value="${esc(v.l)}" placeholder="${x[0]=='up'?'업로드 링크':'제출 링크/메모'}"></div>`}).join('');
+const ig=D[c][0];document.getElementById('bx').innerHTML=`<button class="x" data-close>×</button><h2 style="margin:0">${esc(c)}</h2>
+<div class="sec"><h3>인스타 링크 / 팔로워 수</h3>${d.ig?`<a href="${esc(d.ig)}" target="_blank" rel="noopener">${esc(d.ig)}</a><br>`:''}${ig?`<a href="${IG+ig}" target="_blank" rel="noopener">${IG+ig}</a>`:'<span class="mu">링크 없음</span>'}<input data-c="${esc(c)}" data-k="fol" value="${esc(d.fol)}" placeholder="팔로워 수" style="margin-top:6px"></div>${f('quote','릴스 견적','예: 1,000,000원')}
+<div class="sec"><h3>배송</h3><textarea data-c="${esc(c)}" data-k="addr" placeholder="배송 정보 (수령인·연락처·주소)">${esc(d.addr)}</textarea></div>
+<div class="sec"><h3>ㄴ 협찬 희망 아이템 (셀렉 링크 자동 연동)</h3>${rs.map(r=>`<div class="card" style="margin-bottom:6px">${esc(r.b)} · ${esc(r.n)} ${r.st!='진행'?'<span class="chip wn">'+esc(r.st)+'</span>':''}<br><a href="${esc(r.sel)}" target="_blank" rel="noopener">${esc(r.sel)}</a> ${r.k?'':'<span class="chip">5% 미적용</span>'}</div>`).join('')}</div>
+<div class="sec"><h3>협찬 희망 아이템 원문 (옵션·사이즈)</h3><textarea data-c="${esc(c)}" data-k="want">${esc(d.want)}</textarea></div><div class="sec"><h3>출고/주문 메모</h3><textarea data-c="${esc(c)}" data-k="sn">${esc(d.sn)}</textarea></div><div class="sec"><h3>ㄴ 출고요청</h3><label><input type="checkbox" style="width:auto" data-c="${esc(c)}" data-k="req" ${d.req?'checked':''}> 출고 요청 완료</label></div>
+<div class="sec"><h3>ㄴ 출고</h3><div class="row" style="grid-template-columns:1fr 1fr"><input type="date" data-c="${esc(c)}" data-k="ship" value="${esc(d.ship)}"><input data-c="${esc(c)}" data-k="inv" value="${esc(d.inv)}" placeholder="송장번호"></div></div>
+<div class="sec"><h3>세부 일정</h3>${sr}</div><div class="sec"><h3>쿠폰 링크 노출 방법</h3><textarea data-c="${esc(c)}" data-k="coupon">${esc(d.coupon)}</textarea></div>`;document.getElementById('ov').style.display='block'}
+const LB={cr:'택배사',rn:'성함',ph:'전화번호',ad:'주소',wl:'협찬 희망 아이템',want:'협찬 희망 아이템 원문',sn:'출고/주문 메모',fol:'팔로워 수',quote:'릴스 견적',addr:'배송 정보',req:'출고요청',ship:'출고일',inv:'송장번호',coupon:'쿠폰 링크 노출 방법'},SL={plan:'기획안',edit:'편집본',up:'업로드'};
+function diffChunk(a,b,side){let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;let z=0;while(z<a.length-p&&z<b.length-p&&a[a.length-1-z]===b[b.length-1-z])z++;const pre=esc(a.slice(0,p)),oldMid=esc(a.slice(p,a.length-z||undefined)),newMid=esc(b.slice(p,b.length-z||undefined)),post=z?esc(a.slice(a.length-z)):'';return pre+(side==='new'&&oldMid?'<del>'+oldMid+'</del>':'')+(newMid?'<mark>'+newMid+'</mark>':'')+post}
+function diffText(oldText,newText,side){const a=String(oldText||'').split('\n'),b=String(newText||'').split('\n');if(a.length>250||b.length>250)return diffChunk(String(oldText||''),String(newText||''),side);const n=a.length,m=b.length,dp=Array.from({length:n+1},()=>Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);let i=0,j=0,out=[];while(i<n||j<m){if(i<n&&j<m&&a[i]===b[j]){out.push(esc(a[i]));i++;j++;continue}let ra=[],ad=[];while(i<n||j<m){if(i<n&&j<m&&a[i]===b[j])break;if(i<n&&(j===m||dp[i+1][j]>=dp[i][j+1]))ra.push(a[i++]);else if(j<m)ad.push(b[j++]);}const k=Math.max(ra.length,ad.length);for(let q=0;q<k;q++){if(q<ra.length&&q<ad.length)out.push(diffChunk(ra[q],ad[q],side));else if(q<ra.length)out.push(side==='new'?'<del>'+esc(ra[q])+'</del>':'');else out.push(side==='new'?'<mark>'+esc(ad[q])+'</mark>':'');}}return out.join('\n')||'<span class="mu">(내용 없음)</span>'}
+function showLogDetail(i,side){const l=S.log[i];if(!l||!l.detail)return;const old=side==='old';document.getElementById('ldtitle').textContent=(l.who||'')+' · '+(l.field||'')+' · '+(old?'이전 내역':'변경 내역');const op=document.getElementById('ldold').parentElement,np=document.getElementById('ldnew').parentElement;op.style.display=old?'block':'none';np.style.display=old?'none':'block';document.querySelector('.ldcols').style.gridTemplateColumns='1fr';document.getElementById('ldold').textContent=String(l.detail.o??'')||'(내용 없음)';document.getElementById('ldnew').innerHTML=diffText(String(l.detail.o??''),String(l.detail.n??''),'new');document.getElementById('ld').style.display='flex'}
+function logGuideDiff(before,after){const clean=v=>String(v??'').replace(/\u00a0/g,' ').replace(/\r\n?/g,'\n').trimEnd();const oldText=clean(before),newText=clean(after);if(oldText===newText)return;lg('지그재그 가이드','가이드 본문 수정','내용 변경','내용 변경',{o:oldText,n:newText,kind:'guide'});}
+document.addEventListener('click',e=>{const t=e.target.closest('button')||e.target;if(t.dataset.gdtoggle!==undefined){const gd=document.getElementById('gd');if(!gdEditing){gdBefore=gd?gd.innerText:'';gdEditing=true;view()}else{const after=gd?gd.innerText:'';const html=gd?gd.innerHTML:(S.gd||GD);S.gd=html;logGuideDiff(gdBefore,after);gdEditing=false;gdBefore='';save();view();toast('가이드 수정 내용이 저장됐어요. 변경 기록에도 반영했어요.')}return}else if(t.dataset.logdetail!==undefined){showLogDetail(+t.dataset.logdetail,t.dataset.logside)}else if(t.dataset.ldclose!==undefined||t.id==='ld'){document.getElementById('ld').style.display='none'}else if(t.dataset.tab){tab=t.dataset.tab;q='';view()}else if(t.dataset.dv){dv=t.dataset.dv;view()}else if(t.dataset.fopen){e.preventDefault();openF(t.dataset.fopen,t.dataset.ty,t.dataset.fn)}
+else if(t.dataset.add){const c=t.dataset.lc,k=t.dataset.add,s=scOf(c,k);s.items.push(k=='edit'?{ct:['초안','캡션','썸네일','최종본'].find(v=>!s.items.some(x=>ctOf(x)==v))||'초안'}:{});save();detail3(c);const q=document.querySelector('input.u[data-lk="'+k+'"][data-li="'+(s.items.length-1)+'"],textarea[data-lk="'+k+'"][data-li="'+(s.items.length-1)+'"]');if(q)q.focus()}
+else if(t.dataset.capdone!==undefined){const c=t.dataset.lc,k=t.dataset.lk,i=+t.dataset.li,s=scOf(c,k),x=s.items[i]||(s.items[i]={}),ta=document.querySelector('textarea[data-lk="'+k+'"][data-li="'+i+'"]');if(ta&&typeof ta.value=='string')x.tx=ta.value;x.done=!x.done;lg(c,'편집본 캡션',x.done?'작성 중':'완료',x.done?'완료':'수정 중');save();detail3(c)}
+else if(t.dataset.tofinal!==undefined){const c=t.dataset.lc,k=t.dataset.lk,i=+t.dataset.li,x=scOf(c,k).items[i];if(x){x.ct='최종본';lg(c,'편집본 구분','수정본','최종본');save();detail3(c)}}
+else if(t.dataset.fbclose!==undefined){const c=t.dataset.lc,k=t.dataset.lk,i=t.dataset.li;FBK.delete(fbKey(esc(c),k,i));detail3(c);toast('입력창을 닫았어요. 기존 피드백은 유지됩니다.')}
+else if(t.dataset.fbt!==undefined){const c=t.dataset.lc,key=fbKey(esc(c),t.dataset.lk,t.dataset.li);if(FBK.has(key))FBK.delete(key);else FBK.add(key);detail3(c)}
+else if(t.dataset.fbadd!==undefined){const c=t.dataset.lc,k=t.dataset.lk,i=+t.dataset.li,f=t.closest('.fbf'),ta=f&&f.querySelector('textarea'),tx=ta?ta.value.trim():'';if(!tx){if(ta)ta.focus();toast('피드백 내용을 입력해 주세요.');return}const sl=f.querySelector('select'),by=sl?sl.value:'브랜드',tm=f.querySelector('[data-fbtm]'),s=scOf(c,k),x=s.items[i]||(s.items[i]={});if(sl)FBBY=by;(x.fb=x.fb||[]).push({by,t:tm?tm.value.trim():'',tx,done:false,at:(()=>{const d=new Date();return (d.getMonth()+1)+'/'+d.getDate()})()});lg(c,SL[k]+' 피드백 수정','(추가 전)',by+': '+sh(tx),{o:'',n:by+(tm&&tm.value.trim()?' · '+tm.value.trim():'')+'\n'+tx,kind:'feedback'});save();detail3(c)}
+else if(t.dataset.fbe!==undefined){const c=t.dataset.lc,k=t.dataset.lk,i=+t.dataset.li,j=+t.dataset.fbe,f=((scOf(c,k).items[i]||{}).fb||[])[j],row=t.closest('.fbi');if(f&&row&&!row.querySelector('[data-fbesave]')){const body=row.querySelector('.fbx');body.innerHTML='<textarea data-fbedittext rows=3 style="width:100%;min-height:72px"></textarea>';body.querySelector('textarea').value=f.tx||'';row.querySelector('[data-fbe]').style.display='none';const del=row.querySelector('[data-fbr]');if(del)del.style.display='none';row.insertAdjacentHTML('beforeend',`<button class="x2" data-fbesave data-lc="${esc(c)}" data-lk="${k}" data-li="${i}" data-fbidx="${j}">저장</button><button class="x2" data-fbcancel data-lc="${esc(c)}">취소</button>`);body.querySelector('textarea').focus()}}
+else if(t.dataset.fbesave!==undefined){const c=t.dataset.lc,k=t.dataset.lk,i=+t.dataset.li,j=+t.dataset.fbidx,ta=t.closest('.fbi')?.querySelector('[data-fbedittext]'),f=((scOf(c,k).items[i]||{}).fb||[])[j],next=ta?.value.trim();if(f&&next){const before=f.tx||'';if(next!==before){f.tx=next;const body=(f.by||'')+(f.t?' · '+f.t:'');lg(c,SL[k]+' 피드백 수정',before,next,{o:body+'\n'+before,n:body+'\n'+next,kind:'feedback'});save()}detail3(c);toast(next===before?'변경된 내용이 없어 기존 내용을 유지했어요.':'피드백 수정 내용이 저장됐어요.')}else if(ta){ta.focus();toast('피드백 내용을 입력해 주세요.')}}
+else if(t.dataset.fbcancel!==undefined){detail3(t.dataset.lc)}
+else if(t.dataset.fbr!==undefined){const c=t.dataset.lc,k=t.dataset.lk,i=+t.dataset.li,j=+t.dataset.fbr,f=((scOf(c,k).items[i]||{}).fb||[])[j];if(f)ask('"'+sh(f.tx)+'"\n피드백을 삭제하시겠습니까?').then(v=>{if(v){scOf(c,k).items[i].fb.splice(j,1);lg(c,SL[k]+' 피드백 삭제',f.by+': '+sh(f.tx),'(삭제됨)',{o:f.by+(f.t?' · '+f.t:'')+'\n'+f.tx,n:'',kind:'feedback'});save();detail3(c)}})}
+else if(t.dataset.rm!==undefined){const c=t.dataset.lc,k=t.dataset.lk,i=+t.dataset.li,x0=scOf(c,k).items[i]||{},o=x0.n||x0.u||(x0.tx?sh(x0.tx):''),go=()=>{const s=scOf(c,k),x=s.items[i]||{};if(x.fid)fdb('readwrite',z=>z.delete(x.fid)).catch(()=>{});if(s.items.length>1)s.items.splice(i,1);else s.items=[{}];if(o)lg(c,SL[k]+' 삭제',o,'(삭제됨)');save();detail3(c)};if(o||(x0.fb||[]).length)ask((o?'"'+o+'"\n':'')+((x0.fb||[]).length?'등록된 브랜드 피드백 '+x0.fb.length+'개도 함께 삭제됩니다.\n':'')+'삭제하시겠습니까?').then(v=>{if(v)go()});else go()}
+else if(t.dataset.gdreset!==undefined){ask('수정한 내용을 지우고 처음 가이드 내용으로 되돌릴까요?','되돌리기').then(v=>{if(v){delete S.gd;save();lg('지그재그 가이드','본문','(수정본)','(원문으로 복원)');view()}})}else if(t.closest('[data-cr]')){detail3(t.closest('[data-cr]').dataset.cr);const o=document.getElementById('ov');o.scrollTop=0;document.getElementById('bx').scrollTop=0;requestAnimationFrame(()=>{o.scrollTop=0})}else if(t.dataset.close!==undefined||t.id=='ov'){document.getElementById('ov').style.display='none';view()}});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;const p=e.target.selectionStart;view();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id=='o5'){only5=t.checked;view();return}
+if(t.dataset.pd){S.pd=S.pd||{};const p=S.pd[t.dataset.pd]=S.pd[t.dataset.pd]||{},o=p[t.dataset.f];p[t.dataset.f]=t.value;lg((PL.find(r=>r.pl==t.dataset.pd)||R.find(r=>r.pl==t.dataset.pd)||{}).n,'제품리스트 '+{m:'무신사 입점여부',c:'크리에이터 전용쿠폰',s:'협찬 지원'}[t.dataset.f],o,t.value);save();return}
+if(t.dataset.it!==undefined){const r=ov(R[+t.dataset.it]),o=r[t.dataset.f];(S.it[r.id]=S.it[r.id]||{})[t.dataset.f]=t.value;lg(r.c+' / '+r.n,'협찬 아이템 '+(t.dataset.f=='sel'?'셀렉 링크':'상태'),o,t.value);save()}
+else if(t.dataset.c){const d=cd(t.dataset.c),v=t.type=='checkbox'?(t.checked?'Y':''):t.value;if(t.dataset.s){d.sc=d.sc||{};const s=d.sc[t.dataset.s]=d.sc[t.dataset.s]||{},o=s[t.dataset.f];s[t.dataset.f]=v;lg(t.dataset.c,SL[t.dataset.s]+(t.dataset.f=='d'?' 일정':' 제출물'),o,v)}else{const o=d[t.dataset.k];d[t.dataset.k]=v;lg(t.dataset.c,LB[t.dataset.k],o,v)}save()}});
+document.addEventListener('input',e=>{const t=e.target;
+if(t.dataset&&t.dataset.lk&&t.dataset.f=='u'){const a=t.parentElement.querySelector('a.lk');if(a){const ok=lkOk(t.value);a.classList.toggle('off',!ok);a.href=ok?lkH(t.value):'#'}}
+const g=t.closest&&t.closest('#gd');if(g&&gdEditing)S.gd=g.innerHTML});
+const DB=new Promise((ok,no)=>{try{const r=indexedDB.open('dash1f',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(x){no(x)}});DB.catch(()=>{});
+const fdb=(m,fn)=>DB.then(db=>new Promise((ok,no)=>{const t=db.transaction('f',m),rq=fn(t.objectStore('f'));t.oncomplete=()=>ok(rq.result);t.onerror=t.onabort=()=>no(t.error)}));
+const openF=(id,ty,fn)=>{const pv=/^(video\/(mp4|webm)|image\/|application\/pdf|text\/)/.test(ty||''),w=pv?window.open('','_blank'):null;
+fdb('readonly',s=>s.get(id)).then(b=>{if(!b){if(w)w.close();toast('저장된 파일을 찾을 수 없어요. 다른 브라우저에서 올린 파일이거나 브라우저 데이터가 지워졌을 수 있어요.');return}const u=URL.createObjectURL(b);if(w)w.location.href=u;else{const a=document.createElement('a');a.href=u;a.download=fn||b.name||'file';document.body.appendChild(a);a.click();a.remove()}}).catch(()=>{if(w)w.close();toast('파일을 열지 못했어요.')})};
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset.lk===undefined)return;const c=t.dataset.lc,k=t.dataset.lk,i=+t.dataset.li;
+if(t.dataset.fbd!==undefined){const s=scOf(c,k),x=s.items[i]||(s.items[i]={}),f=(x.fb||[])[+t.dataset.fbd];if(f){const was=f.done?'반영완료':'미반영',now=t.checked?'반영완료':'미반영',body=(f.by||'')+(f.t?' · '+f.t:'')+'\n'+(f.tx||'');f.done=t.checked;lg(c,SL[k]+' 피드백 상태',was,now,{o:'상태: '+was+'\n'+body,n:'상태: '+now+'\n'+body,kind:'feedback'});save();detail3(c)}return}
+if(t.type=='file'){const fl=[...t.files];if(!fl.length)return;const ids=fl.map((_,j)=>'f'+Date.now().toString(36)+j+Math.random().toString(36).slice(2,6));
+Promise.all(fl.map((f,j)=>fdb('readwrite',z=>z.put(f,ids[j])))).then(()=>{const s=scOf(c,k),x=s.items[i]||(s.items[i]={}),o=x.n||x.u||'';if(x.fid)fdb('readwrite',z=>z.delete(x.fid)).catch(()=>{});
+const mk=(f,j)=>({fid:ids[j],n:f.name,sz:f.size,ty:f.type});Object.assign(x,mk(fl[0],0));delete x.u;const ct=k=='edit'?ctOf(x):'';if(ct)x.ct=ct;
+s.items.splice(i+1,0,...fl.slice(1).map((f,j)=>{const y=mk(f,j+1);if(ct)y.ct=ct;return y}));
+save();lg(c,SL[k]+' 파일',o,fl.map(f=>f.name).join(', '));detail3(c)}).catch(()=>toast('이 브라우저에서는 파일을 저장하지 못했어요. 링크로 붙여넣어 주세요.'));return}
+if(t.dataset.f=='ct'){const s=scOf(c,k),x=s.items[i]||(s.items[i]={}),o=ctOf(x);x.ct=t.value;lg(c,'편집본 구분',o,t.value);save();detail3(c);return}
+if(t.dataset.f=='tx'){const s=scOf(c,k),x=s.items[i]||(s.items[i]={}),o=x.tx||'';x.tx=t.value;lg(c,'편집본 캡션 내용',sh(o),sh(t.value));save();return}
+if(t.dataset.f=='u'){const s=scOf(c,k),x=s.items[i]||(s.items[i]={}),o=x.u||'',n=t.value.trim();x.u=n;lg(c,SL[k]+' 링크',o,n);save()}});
+document.addEventListener('toggle',e=>{if(e.target.id=='fbl')FBL=e.target.open},true);
+document.addEventListener('paste',e=>{if(e.target.closest&&e.target.closest('#gd')){e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))}});
+view();
+</script></body></html>
